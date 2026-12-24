@@ -133,6 +133,7 @@ a:hover>.roll span,button:hover>.roll span{transform:translateY(-1.15em)}
 .mini .main::after{content:""}
 .mini .peek{pointer-events:none}
 .mini h4{font-size:1.25rem;margin:4px 0 6px}.mini p,.mini b{font:12px/1.55 "JetBrains Mono",monospace}.mini b{font-weight:700}
+.string{display:block;margin-top:24px;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none}.string path{pointer-events:none}.string-hint{margin-top:16px;opacity:.6}
 /* story */
 #story{height:340vh}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:32px;padding:80px 0 24px}
@@ -332,7 +333,7 @@ dialog h2{font:400 2.8rem/1 var(--d);text-transform:uppercase;margin:24px 0}dial
     <h3 class="serif" style="font-size:clamp(1.8rem,3.8vw,3.6rem);line-height:1.1;margin:18px 0">Motor Imagery EEG Signal Classification Using CNN, GRU &amp; LSTM Deep Learning Architectures</h3>
     <p style="max-width:65ch">Co-authored and presented peer-reviewed research benchmarking spatial-temporal feature extraction across CNN, GRU and LSTM networks to classify imagined limb movements from multi-channel EEG signals.</p>
     <p style="margin-top:20px"><a class="dot" href="https://github.com/aytid/NeuroInsight" target="_blank" rel="noopener">View NeuroInsight on GitHub ↗</a></p>
-    <svg viewBox="0 0 600 70" width="100%" aria-hidden="true" style="margin-top:24px"><path id="eeg" fill="none" stroke="#F8CB74" stroke-width="2" d="M0 35Q15 5 30 35T60 35T90 35Q105 0 120 35T150 35Q165 75 180 35T210 35T240 35Q255 10 270 35T300 35T330 35Q345 68 360 35T390 35T420 35Q435 2 450 35T480 35T510 35Q525 60 540 35T570 35T600 35"/></svg>
+    <svg class="string" viewBox="0 0 600 70" width="100%" aria-hidden="true"><rect y="-15" width="600" height="100" fill="transparent"/><path id="eeg" fill="none" stroke="#F8CB74" stroke-width="2" stroke-linejoin="round" d="M0 35Q15 5 30 35T60 35T90 35Q105 0 120 35T150 35Q165 75 180 35T210 35T240 35Q255 10 270 35T300 35T330 35Q345 68 360 35T390 35T420 35Q435 2 450 35T480 35T510 35Q525 60 540 35T570 35T600 35"/></svg><p class="mono string-hint" aria-hidden="true">↑ pluck the signal, or grab and pull it</p>
   </div>
 
 </section>
@@ -558,6 +559,34 @@ if(!still){
     card.addEventListener('click',()=>{if(!matchMedia('(hover:none)').matches)return;const v=to?0:1;off.forEach(o=>o());set(v)});
     new ResizeObserver(size).observe(card);
   });
+}
+
+/* EEG line as a playable string: cross it to pluck, press and drag to pull */
+if(still)$('.string-hint').remove();
+else{
+  const sv=$('.string'),pa=$('#eeg'),N=151,DX=4,DT=1/120,u=new Float32Array(N),v=new Float32Array(N);
+  let t=0,last=0,left=0,on=false,held=false,drag=false,px=0,py=0,side=0;
+  const base=x=>Math.min(1,x/24,(600-x)/24)*(10*Math.sin(x*.105-t*1.6)+4.5*Math.sin(x*.047+t*.9)+2*Math.sin(x*.19-t*2.3));
+  const at=e=>{const b=sv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*600,(e.clientY-b.top)/b.height*70-35]};
+  const idx=()=>Math.max(4,Math.min(N-5,Math.round(px/DX)));
+  const kick=p=>{const c=idx();for(let i=1;i<N-1;i++)v[i]+=p*Math.exp(-(((i-c)/5)**2))};
+  const physics=()=>{
+    if(held){const c=idx(),y=Math.max(-48,Math.min(48,py))-base(c*DX);for(let j=-4;j<=4;j++){const n=c+j;if(n<1||n>N-2)continue;const w=Math.exp(-j*j/5);u[n]+=(y-u[n])*w;v[n]*=1-w}}
+    for(let i=1;i<N-1;i++)v[i]+=DT*(5200*(u[i-1]+u[i+1]-2*u[i])+7*(v[i-1]+v[i+1]-2*v[i])-40*u[i]-1.1*v[i]);
+    for(let i=1;i<N-1;i++)u[i]+=DT*v[i];
+    t+=DT};
+  const frame=ms=>{if(!on)return;left+=Math.min(.05,(ms-last)/1000);last=ms;while(left>=DT){physics();left-=DT}
+    let d='';for(let i=0;i<N;i++)d+=(i?'L':'M')+i*DX+' '+(35+base(i*DX)+u[i]).toFixed(2);pa.setAttribute('d',d);requestAnimationFrame(frame)};
+  sv.addEventListener('pointermove',e=>{const was=py;[px,py]=at(e);if(drag)return;
+    const c=idx(),gap=py-base(c*DX)-(held?0:u[c]),s=Math.sign(gap);
+    if(held){if(Math.abs(gap)>24){held=false;side=s}}        /* stretched too far: it slips off and rings */
+    else if(side&&s!==side){const speed=py-was;held=Math.abs(speed)<4;if(!held)kick(Math.max(-900,Math.min(900,speed*110)))}
+    side=s});
+  sv.addEventListener('pointerdown',e=>{[px,py]=at(e);held=drag=true;kick(py<base(idx()*DX)?-800:800);if(e.pointerType==='mouse'){e.preventDefault();sv.setPointerCapture(e.pointerId)}});
+  const drop=()=>{held=drag=false;side=0};
+  ['pointerup','pointercancel'].forEach(n=>sv.addEventListener(n,drop));
+  sv.addEventListener('pointerleave',e=>{if(!sv.hasPointerCapture(e.pointerId))drop()});
+  new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){last=performance.now();requestAnimationFrame(frame)}}).observe(sv);
 }
 
 /* menu */
