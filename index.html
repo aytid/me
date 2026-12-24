@@ -17,7 +17,7 @@ body{background:var(--k);color:var(--y);font:16px/1.55 Inter,system-ui,sans-seri
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 ::selection{background:var(--y);color:var(--k)}
-.mono{font:11px/1.4 var(--m);text-transform:uppercase;letter-spacing:.08em}
+.mono{font:13.5px/1.5 var(--m);text-transform:uppercase;letter-spacing:.08em}
 .big{font-family:var(--d);font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(3rem,11vw,11rem)}
 .serif{font-family:var(--s);font-style:italic;font-weight:400}
 .wrap{padding:clamp(72px,11vw,160px) var(--g);position:relative}
@@ -68,26 +68,26 @@ a:hover>.roll span,button:hover>.roll span{transform:translateY(-1.15em)}
 .js .fade.in{opacity:1;transform:none}
 /* hero */
 #hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:88px clamp(20px,2.6vw,32px) 40px;font-family:"Space Grotesk",Inter,sans-serif}
-.hmeta{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;font:600 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.14em}
+.hmeta{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.14em}
 .hmeta span:last-child{text-align:right}
 .hgrid{flex:1;display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:center;padding-top:40px}
 #hero h1{font-size:clamp(2.6rem,min(7.8vw,13svh),6.8rem);line-height:.96;letter-spacing:-.04em;font-weight:700}
 #hero h1 .line{padding-bottom:.1em}
 .cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
-.solid{background:var(--k);color:var(--y);border:1.5px solid var(--k);padding:15px 30px;font:700 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;transition:background .25s,color .25s}
+.solid{background:var(--k);color:var(--y);border:1.5px solid var(--k);padding:15px 30px;font:700 14px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;transition:background .25s,color .25s}
 .solid:hover{background:transparent;color:var(--k);border-style:dotted}
 #hero .dot{padding:15px 30px}#hero .dot:hover{background:var(--k);color:var(--y)}
 .photo{position:relative;width:clamp(170px,16vw,230px);border:2px solid var(--k);background:#FCE0A2;padding:6px;rotate:2deg;box-shadow:6px 6px 0 var(--k);transition:rotate .3s}
 .photo:hover{rotate:0deg}
 .photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:top}
-.photo span{position:absolute;right:-12px;bottom:-12px;background:var(--k);color:var(--y);padding:5px 10px;font:700 10px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
-.about{margin-top:28px;max-width:36ch;border-left:1px solid #0806;padding-left:16px;font:12px/1.65 "JetBrains Mono",monospace;text-transform:uppercase}
+.photo span{position:absolute;right:-12px;bottom:-12px;background:var(--k);color:var(--y);padding:5px 10px;font:700 14px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+.about{margin-top:28px;max-width:36ch;border-left:1px solid #0806;padding-left:16px;font:14px/1.7 "JetBrains Mono",monospace;text-transform:uppercase}
 .foot{position:relative;z-index:3;background:var(--k);padding:72px clamp(20px,2.6vw,32px) 48px;font-family:"Space Grotesk",Inter,sans-serif}
 .fnav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;padding-bottom:44px;border-bottom:1px solid #f8cb7440}
 .fnav div{display:flex;flex-wrap:wrap;gap:12px 24px;font:600 15px "JetBrains Mono",monospace}
 .foot a:hover{text-decoration:underline}
 .fname{font-size:clamp(2.8rem,13.6vw,15rem);font-weight:700;letter-spacing:-.05em;line-height:1;white-space:nowrap;padding:48px 0}
-.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid #f8cb7433;padding-top:24px;font:12px "JetBrains Mono",monospace;opacity:.8}
+.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid #f8cb7433;padding-top:24px;font:14px "JetBrains Mono",monospace;opacity:.85}
 .over{position:relative;z-index:2;background:var(--k)}
 /* manifesto */
 #manifesto p{font-size:clamp(1.9rem,4.6vw,4.6rem);line-height:1.12;font-family:var(--s);max-width:24ch;margin-top:32px}
@@ -110,13 +110,13 @@ a:hover>.roll span,button:hover>.roll span{transform:translateY(-1.15em)}
 .lead{margin-top:20px;margin-bottom:24px;font-size:1.1rem}
 .brief{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:center;padding:56px 0;border-top:1px solid #f8cb7433}
 .brief h3{font-size:clamp(1.8rem,3vw,2.25rem);line-height:1.1;text-transform:uppercase;margin:16px 0}
-.brief .desc{border-left:2px solid #f8cb7466;padding-left:16px;font:14px/1.6 "JetBrains Mono",monospace}
+.brief .desc{border-left:2px solid #f8cb7466;padding-left:16px;font:15.5px/1.65 "JetBrains Mono",monospace}
 .brief .tags{margin:18px 0 22px;text-transform:none}
 .brief.flip{grid-template-columns:7fr 5fr}.brief.flip .shot{order:-1}
 .brief .shot{height:320px;border-radius:0;border:1px solid #f8cb744d;background:#14120e;font:700 1rem "Space Grotesk",sans-serif;padding:20px}
 .brief .shot img{object-position:top;transition:scale .6s var(--e)}.brief .shot:hover img{scale:1.04}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.dot{display:inline-block;border:1.5px dotted currentColor;padding:14px 28px;font:600 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;transition:background .25s,color .25s}
+.dot{display:inline-block;border:1.5px dotted currentColor;padding:14px 28px;font:600 14px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;transition:background .25s,color .25s}
 .dot:hover{background:var(--y);color:var(--k);border-style:solid}
 .more{border-top:1px solid #f8cb7438;padding-top:56px;margin-bottom:24px}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -128,21 +128,26 @@ a:hover>.roll span,button:hover>.roll span{transform:translateY(-1.15em)}
 .mini b{position:relative;z-index:1;align-self:flex-start}
 @media(hover:none){.mini .peek{position:static;height:150px;order:-1;clip-path:none;scale:1}}
 .mini .ln{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px}
-.mini .ln a{font:700 12px "JetBrains Mono",monospace;padding:6px 10px;background:var(--k);color:var(--y);border:1px solid var(--y)}
+.mini .ln a{font:700 14px "JetBrains Mono",monospace;padding:6px 10px;background:var(--k);color:var(--y);border:1px solid var(--y)}
 .mini .ln a:hover{background:var(--y);color:var(--k)}
 .mini .main::after{content:""}
 .mini .peek{pointer-events:none}
-.mini h4{font-size:1.25rem;margin:4px 0 6px}.mini p,.mini b{font:12px/1.55 "JetBrains Mono",monospace}.mini b{font-weight:700}
+.mini h4{font-size:1.25rem;margin:4px 0 6px}.mini p,.mini b{font:15.5px/1.65 "JetBrains Mono",monospace}.mini b{font-weight:700}
 .string{display:block;margin-top:24px;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none}.string path{pointer-events:none}.string-hint{margin-top:16px;opacity:.6}
 /* story */
 #story{height:340vh}
-.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:32px;padding:80px 0 24px}
-.pin>header{padding:0 var(--g)}.pin .big{font-size:clamp(2.6rem,7vw,6.5rem)}
-.track{display:flex;gap:24px;padding:0 var(--g);width:max-content;will-change:transform}
-.job{width:min(84vw,860px);border:1px solid var(--k);border-radius:9px;padding:clamp(18px,3vw,36px)}
-.job{position:relative;isolation:isolate;overflow:hidden}.job canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.job h3{font:400 clamp(1.6rem,3vw,2.8rem)/1 var(--d);text-transform:uppercase;margin:12px 0}
-.job ul{padding-left:18px;margin-top:8px;font-size:clamp(.82rem,1.1vw,.95rem)}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:72px 0 20px}
+.pin>header{padding:0 var(--g)}.pin .big{font-size:clamp(2.6rem,min(7vw,11svh),6rem)}
+.track{display:flex;flex:none;gap:24px;padding:0 var(--g);width:max-content;will-change:transform;transform-origin:left top}
+.job{width:min(86vw,1080px);border:1px solid var(--k);border-radius:9px;padding:clamp(18px,3vw,36px)}
+.job{position:relative;isolation:isolate;overflow:hidden}
+.job::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink,#8FD3B6);clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--e)}
+.job:nth-child(1){--ink:#F2755A}.job:nth-child(2){--ink:#8FD3B6}.job:nth-child(3){--ink:#B7A6F2}
+.job.filled::before{clip-path:inset(0)}@media(hover:hover){.job:hover::before{clip-path:inset(0)}}
+.job h3{font:400 clamp(1.8rem,3vw,2.8rem)/1.05 var(--d);text-transform:uppercase;margin:12px 0}
+.job ul{padding-left:20px;margin-top:8px;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.5}
+.jtop{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.job .serif{font-size:1.4rem}
+.when{text-align:right;flex:none}.when b{display:block;font:400 clamp(2rem,3.4vw,3.2rem)/1.05 var(--d);text-transform:uppercase}.when b span{display:block}.when .mono{margin-top:8px;font-size:15px}
 .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0}
 .reveal{min-height:170px;padding-top:24px;text-align:center}
 .reveal h3{font:400 clamp(1.6rem,3vw,2.6rem)/1.1 var(--d);text-transform:uppercase;margin:10px 0}
@@ -170,8 +175,8 @@ a:hover>.roll span,button:hover>.roll span{transform:translateY(-1.15em)}
 @media(max-width:800px){.edu ol{grid-template-columns:1fr;gap:40px}.edu li::after{display:none}}
 .micros{overflow:hidden;margin-top:12px;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .micros ul{display:flex;width:max-content;list-style:none;animation:run 70s linear infinite reverse}
-.micros li{margin-right:12px;white-space:nowrap;border:1.5px solid var(--k);border-radius:99px;display:flex;align-items:center;gap:12px;padding:10px 24px 10px 14px;min-height:70px;font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;transition:background .25s,color .25s}
-.micros small{display:block;margin-top:4px;font-size:11px;font-weight:400;opacity:.7}
+.micros li{margin-right:12px;white-space:nowrap;border:1.5px solid var(--k);border-radius:99px;display:flex;align-items:center;gap:12px;padding:10px 24px 10px 14px;min-height:70px;font:600 14px "JetBrains Mono",monospace;text-transform:uppercase;transition:background .25s,color .25s}
+.micros small{display:block;margin-top:4px;font-size:13px;font-weight:400;opacity:.8}
 .micros li:hover{background:var(--k);color:var(--y)}
 .micros:hover ul,.micros:focus ul,.micros:active ul{animation-play-state:paused}
 .progress{margin:0 var(--g);height:2px;background:#0002}.progress i{display:block;height:100%;background:var(--k);transform-origin:left;transform:scaleX(0)}
@@ -211,8 +216,9 @@ dialog h2{font:400 2.8rem/1 var(--d);text-transform:uppercase;margin:24px 0}dial
 @media(max-width:1000px){.mini{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.hgrid{grid-template-columns:1fr}.hmeta{grid-template-columns:1fr 1fr}.hmeta span:nth-child(n+3){display:none}.hmeta span:nth-child(2){text-align:right}.brief,.brief.flip{grid-template-columns:1fr}.brief.flip .shot{order:0}.brief .shot{height:240px}.mini{grid-template-columns:1fr}.row{grid-template-columns:1fr}.board{height:360px}.stamp{width:128px;height:128px}.stamp.micro{width:104px;height:104px}.seal{left:-30px;width:100px}nav .hide{display:none}}
 @media(max-width:800px){.jgrid{grid-template-columns:1fr}}
-@media(max-height:760px),(max-width:800px){#story{height:auto}.pin{position:static;height:auto}.track{width:auto;flex-direction:column;transform:none!important}.job{width:auto}.progress{display:none}}
+@media(max-width:800px){#story{height:auto}.pin{position:static;height:auto;padding-top:72px}.track{width:auto;flex-direction:column;transform:none!important;margin:0!important}.job{width:auto}.jtop{flex-direction:column}.when{text-align:left!important}.progress{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .line>span,.js .fade{transform:none;opacity:1}#manifesto p span{opacity:1}.micros ul{flex-wrap:wrap;width:auto;gap:12px 0}.micros li[aria-hidden]{display:none}#loader{display:none!important}}
+.stamp .mono{font-size:11.5px}.stamp.micro .mono{font-size:11px}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -263,13 +269,13 @@ dialog h2{font:400 2.8rem/1 var(--d);text-transform:uppercase;margin:24px 0}dial
   <div class="pin">
     <header><div class="mono">[ 01 / ServiceNow experience ]</div><h2 class="big">How I got here</h2></header>
     <div class="track">
-      <article class="job"><div class="mono">[01] Apr 2026 – Present · Hyderabad</div><h3>Associate Technical Consultant</h3><div class="serif">Kaptius</div>
+      <article class="job"><div class="jtop"><div><div class="mono">[01] Hyderabad</div><h3>Associate Technical Consultant</h3><div class="serif">Kaptius</div></div><div class="when"><b><span>Apr 2026 –</span> <span>Now</span></b><div class="mono"><span id="since"></span></div></div></div>
         <div class="jgrid"><div><h4 class="mono">Client work · well-known football club</h4><ul><li>Sole consultant supporting the whole project</li><li>Lead requirement-gathering and Scrum calls, plus one-to-ones for critical issues and hot fixes</li><li>ITSM, API handling and portal customisation</li><li>Change and CAB customisation</li><li>Teams and Azure integrations</li></ul></div><div><h4 class="mono">Company initiatives</h4><ul><li>Take part in recruitment drives</li><li>Earned CIS – Data Foundations (CMDB and CSDM)</li></ul></div></div>
         <div class="tags mono"><span>ITSM</span><span>Integrations</span><span>Azure</span><span>Client Leadership</span></div></article>
-      <article class="job"><div class="mono">[02] Oct 2024 – Mar 2026 · Hyderabad</div><h3>Platform Developer</h3><div class="serif">Kaptius</div>
+      <article class="job"><div class="jtop"><div><div class="mono">[02] Hyderabad</div><h3>Platform Developer</h3><div class="serif">Kaptius</div></div><div class="when"><b><span>Oct 2024 –</span> <span>Mar 2026</span></b><div class="mono">1 yr 6 mos</div></div></div>
         <div class="jgrid"><div><h4 class="mono">Client work</h4><ul><li>CSM and ITSM projects</li><li>Custom application implementations</li><li>Portal customisations</li><li>Travel application for a well-known racing organisation</li></ul></div><div><h4 class="mono">Internal builds</h4><ul><li>Customer Success Review application</li><li>CSM Agent Dashboard for working on cases</li><li>Agent app to handle cases from mobile</li><li>Earned CIS – ITSM</li></ul></div></div>
         <div class="tags mono"><span>CSM</span><span>ITSM</span><span>Service Portal</span><span>Mobile</span></div></article>
-      <article class="job"><div class="mono">[03] Jan 2024 – Oct 2024 · Hyderabad</div><h3>Associate Developer</h3><div class="serif">Kaptius · Internship</div>
+      <article class="job"><div class="jtop"><div><div class="mono">[03] Hyderabad</div><h3>Associate Developer</h3><div class="serif">Kaptius · Internship</div></div><div class="when"><b><span>Jan 2024 –</span> <span>Oct 2024</span></b><div class="mono">10 mos</div></div></div>
         <div class="jgrid"><div><h4 class="mono">Learned</h4><ul><li>ServiceNow platform fundamentals</li><li>Scripting and configurations</li><li>Completed CSA, CAD and a few micro-certifications</li></ul></div><div><h4 class="mono">Built</h4><ul><li>A custom application for jobs and referrals, deployed to production and used in real time</li></ul></div></div>
         <div class="tags mono"><span>Scripting</span><span>Configuration</span><span>Custom Apps</span></div></article>
     </div>
@@ -525,41 +531,14 @@ function onScroll(){
   const wr=words.getBoundingClientRect(),n=clamp((h*.85-wr.top)/(wr.height+h*.3));
   [...words.children].forEach((s,i,a)=>s.classList.toggle('on',i<n*a.length));
   const sr=story.getBoundingClientRect(),p=clamp(-sr.top/(sr.height-h));
-  track.style.transform=`translateX(${-p*Math.max(0,track.scrollWidth-innerWidth)}px)`;bar.style.transform=`scaleX(${p})`;
+  let k=1;
+  if(innerWidth>800){const room=h-112-$('.pin>header').offsetHeight,th=track.offsetHeight;k=Math.min(1,room/th);track.style.marginBottom=(k-1)*th+'px'}
+  track.style.transform=`translateX(${-p*Math.max(0,track.scrollWidth*k-innerWidth)}px) scale(${k})`;bar.style.transform=`scaleX(${p})`;
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* liquid spill: colour pours down a job card on hover (tap on touch screens) and runs back when you leave */
-if(!still){
-  const INK=[['#F2755A','#D9573B'],['#8FD3B6','#6DB898'],['#B7A6F2','#9582DB']],off=[];
-  $$('.job').forEach((card,k)=>{
-    const cv=document.createElement('canvas'),cx=cv.getContext('2d'),[col,rim]=INK[k%INK.length];cv.setAttribute('aria-hidden','true');card.prepend(cv);
-    const drips=Array.from({length:8},(_,i)=>{const s=Math.sin((i+1)*12.9898+k*78.233)*43758.5453,a=s-Math.floor(s),b=(a*97)%1;return{x:(i+.2+a*.6)/8,w:.02+b*.024,len:.14+a*.36,ph:a*6.28,drop:b>.4}});
-    let W=0,H=0,f=0,to=0,last=0,run=false;
-    const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=card.clientWidth;H=card.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw(0)};
-    const blob=(x,y,r,s)=>{cx.beginPath();cx.ellipse(x,y,r,r*(1+s*.5),0,0,7);cx.fill()};
-    function draw(t){
-      cx.clearRect(0,0,W,H);if(f<=0)return;
-      if(f>=1){cx.fillStyle=col;cx.fillRect(0,0,W,H);return}
-      const e=f*f*(3-2*f),grow=Math.sin(Math.PI*e)**.6,edge=-30+e*(H+60);
-      const ds=drips.filter((_,i)=>W>500||i%2===0).map(d=>({x:d.x*W,w:Math.max(11,d.w*W),l:d.len*H*grow,d}));
-      const front=o=>{cx.beginPath();cx.moveTo(0,-40);
-        for(let x=0;x<=W+4;x+=4){let y=edge+o+8*Math.sin(x*.012+t*2)+4*Math.sin(x*.03-t*3);for(const s of ds)y+=s.l*Math.exp(-((Math.abs(x-s.x)/s.w)**3));cx.lineTo(x,y)}
-        cx.lineTo(W+4,-40);cx.closePath();cx.fill()};
-      cx.fillStyle=rim;front(5);cx.fillStyle=col;front(0);
-      for(const s of ds){const tip=edge+s.l;
-        if(s.d.drop&&to){const q=(t*.9+s.d.ph)%1,r=s.w*.42*(1-q*.45),y=tip+12+q*q*H*.4;cx.fillStyle=rim;blob(s.x,y+3,r,q);cx.fillStyle=col;blob(s.x,y,r,q)}
-        if(s.l>40){cx.strokeStyle='#ffffff66';cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(s.x-s.w*.42,tip-s.l*.42);cx.lineTo(s.x-s.w*.42,tip-s.l*.2);cx.stroke()}}
-    }
-    const step=ms=>{const dt=Math.min(.05,(ms-last)/1000);last=ms;f=to?Math.min(1,f+dt/1.3):Math.max(0,f-dt/.8);draw(ms/1000);if(f===to)run=false;else requestAnimationFrame(step)};
-    const set=v=>{to=v;if(!run&&f!==to){run=true;last=performance.now();requestAnimationFrame(step)}};
-    off.push(()=>set(0));
-    card.addEventListener('pointerenter',e=>e.pointerType!=='touch'&&set(1));
-    card.addEventListener('pointerleave',e=>e.pointerType!=='touch'&&set(0));
-    card.addEventListener('click',()=>{if(!matchMedia('(hover:none)').matches)return;const v=to?0:1;off.forEach(o=>o());set(v)});
-    new ResizeObserver(size).observe(card);
-  });
-}
+/* touch screens have no hover: tap a job card to fill it */
+$$('.job').forEach(c=>c.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches)c.classList.toggle('filled')}));
 
 /* EEG line as a playable string: cross it to pluck, press and drag to pull */
 if(still)$('.string-hint').remove();
@@ -608,6 +587,9 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.classList.toggl
 (function loop(){x+=(mx-x)*.2;y+=(my-y)*.2;cur.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)})();
 
 $('#tick').innerHTML+=$('#tick').innerHTML;
+
+/* length of the current role, counted to today */
+{const d=new Date(),m=(d.getFullYear()-2026)*12+d.getMonth()-3+1,y=Math.floor(m/12),r=m%12;$('#since').textContent=[y&&y+(y>1?' yrs':' yr'),r&&r+(r>1?' mos':' mo')].filter(Boolean).join(' ')}
 
 /* loader, then reveals */
 function start(){
