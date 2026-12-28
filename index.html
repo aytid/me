@@ -499,12 +499,12 @@ $('main').addEventListener('click',e=>{const b=e.target.closest('[data-case]');i
   open(p.category,p.title,`<h4 class="mono">Brief</h4><p>${p.problem}</p><h4 class="mono">Architecture &amp; execution</h4><p>${p.architecture}</p><h4 class="mono">Highlights</h4><ul>${p.features.map(x=>`<li>${x}</li>`).join('')}</ul><h4 class="mono">Stack</h4><p>${p.stack.join(' · ')}</p><p style="margin-top:28px">${p.links.map(l=>`<a class="pill mono" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join(' ')}</p>`)});
 
 /* expertise */
-const SVC=[['Platform Architecture','Designing resilient CMDB data models and scalable ServiceNow solutions from client requirements.','ServiceNow · ITSM · CMDB'],
-['Flows & Integrations','Automated Flow Designer orchestrations and bidirectional REST/SOAP integrations through IntegrationHub.','Flow Designer · IntegrationHub · REST'],
-['Now Assist AI','Generative AI Skills and Predictive Intelligence applied to real workflow problems.','Now Assist · Predictive Intelligence'],
-['Portal & Developer Tools','Custom Service Portal widgets and workspace experiences.','Service Portal · UI Builder · SN Utils']];
+const SVC=[['Platform Architecture',['ITSM implementations','CSM implementations','CMDB implementations','CSDM implementations','Custom applications'],'ITSM · CSM · CMDB · CSDM'],
+['Flows & Integrations',['Microsoft Teams integration','Azure integration','Flow automations in ServiceNow'],'Flow Designer · Teams · Azure'],
+['Now Assist AI',['Implemented AI Skills and tools in ServiceNow','Implemented three AI use cases in a Now Learning instance'],'Now Assist · AI Skills'],
+['Portal & Developer Tools',['Employee Center portal customisations','Interactive widgets for the Employee Center (ESC) portal','Workspace customisations','Workspace migration from Service Operations Workspace (SOW) to CSM and FSM workspaces'],'Employee Center · Widgets · Workspaces']];
 $('#services').innerHTML=SVC.map((s,i)=>`<button class="svc" data-s="${i}"><span>${s[0]}</span><span aria-hidden="true">↗</span></button>`).join('');
-$('#services').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=SVC[b.dataset.s];open('expertise',s[0],`<p class="serif" style="font-size:1.8rem;line-height:1.2">${s[1]}</p><p class="mono" style="margin-top:24px">${s[2]}</p>`)};
+$('#services').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=SVC[b.dataset.s];open('expertise',s[0],`<ul style="font-size:1.2rem;line-height:1.5">${s[1].map(x=>`<li style="margin-bottom:12px">${x}</li>`).join('')}</ul><p class="mono" style="margin-top:24px">${s[2]}</p>`)};
 
 /* draggable stamps */
 const board=$('#board');
