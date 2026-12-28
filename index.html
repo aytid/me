@@ -361,11 +361,21 @@ dialog h2{font:400 2.8rem/1 var(--d);text-transform:uppercase;margin:24px 0}dial
   <h2 class="big"><span class="line"><span>Let’s build</span></span><span class="line"><span>something.</span></span></h2>
   <p style="margin-top:20px;max-width:50ch">Open to conversations around ServiceNow architecture, Now Assist AI automation and full-stack web engineering.</p>
   <p style="margin-top:24px"><button class="pill mono" id="copy"><span data-roll>Copy email</span></button> <span class="mono">adityathirumala20@gmail.com</span></p>
-  <form id="form">
+<form id="form">
+    <input type="hidden" name="access_key" value="532baef6-1f63-40b7-bc3e-154cfa15f289">
+    <input type="checkbox" name="botcheck" style="display:none">
     <input name="name" required placeholder="Your name" aria-label="Your name">
-    <select name="topic" aria-label="Topic"><option>ServiceNow Consultant</option><option>Full-Stack Developer</option><option>General Hello</option></select>
+    <input type="email" name="email" required placeholder="Your email" aria-label="Your email">
+    <select name="topic" aria-label="Topic">
+      <option>ServiceNow Consultant</option>
+      <option>Full-Stack Developer</option>
+      <option>General Hello</option>
+    </select>
     <textarea name="message" rows="3" required placeholder="Hi Rohan, I'd love to discuss..." aria-label="Message"></textarea>
-    <button class="pill mono" style="justify-self:start"><span data-roll>Compose email →</span></button>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <button type="submit" class="pill mono"><span data-roll>Send message →</span></button>
+      <span id="formStatus" class="mono" aria-live="polite"></span>
+    </div>
   </form>
 </section>
 <footer class="foot">
@@ -589,7 +599,29 @@ $$('#menu a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$(a
 
 /* contact */
 $('#copy').onclick=async e=>{const b=e.currentTarget,m='adityathirumala20@gmail.com';let ok=true;try{await navigator.clipboard.writeText(m)}catch(_){ok=false}b.textContent=ok?'Copied ✓':'Select the address to copy'};
-$('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);location.href=`mailto:adityathirumala20@gmail.com?subject=${encodeURIComponent(`[${f.get('topic')}] Inquiry from ${f.get('name')}`)}&body=${encodeURIComponent(`Hi Rohan,\n\n${f.get('message')}\n\nBest,\n${f.get('name')}`)}`};
+$('#form').onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target,btn=$('button[type="submit"]',form),st=$('#formStatus');
+  const f=new FormData(form);
+  f.append('subject',`[${f.get('topic')}] Inquiry from ${f.get('name')}`);
+  f.append('from_name',f.get('name'));
+  btn.disabled=true;
+  st.textContent='Sending...';
+  try{
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:f,headers:{Accept:'application/json'}});
+    const data=await res.json();
+    if(data.success){
+      st.textContent='Sent ✓';
+      form.reset();
+    }else{
+      st.textContent=data.message||'Failed — try emailing directly';
+    }
+  }catch(_){
+    st.textContent='Network error — try emailing directly';
+  }finally{
+    btn.disabled=false;
+  }
+};
 $$('[data-roll]').forEach(roll);
 
 /* cursor */
